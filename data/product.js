@@ -61,11 +61,11 @@ export class Product {
 export const getProducts = async function () {
   try {
     const res = await fetch(`${API_URL}/products`);
-    
+
     if (!res.ok) {
       throw new Error(`HTTP error! status: ${res.status}`);
     }
-    
+
     const data = await res.json();
     log.success("Products fetched successfully", data.success);
     log.info(data.products, "products");
@@ -73,6 +73,40 @@ export const getProducts = async function () {
     return data.products.map((product) => new Product(product));
   } catch (error) {
     log.error("Request error", error.message);
+    throw error;
+  }
+};
+
+export const getProductById = async function (productId) {
+  if (!productId) {
+    throw new Error("Product ID is required");
+  }
+
+  try {
+    const res = await fetch(`${API_URL}/products/${productId}`);
+
+    if (!res.ok) {
+      if (res.status === 404) {
+        throw new Error(`Product with ID ${productId} not found`);
+      }
+      throw new Error(`HTTP error! status: ${res.status}`);
+    }
+
+    const data = await res.json();
+
+    if (!data.success) {
+      throw new Error(data.message || "Failed to fetch product");
+    }
+
+    log.success(
+      `Product with ID ${productId} fetched successfully`,
+      "getProductById"
+    );
+
+    // Create and return a new Product instance
+    return new Product(data.product);
+  } catch (error) {
+    log.error("Error fetching product by ID", error.message);
     throw error;
   }
 };

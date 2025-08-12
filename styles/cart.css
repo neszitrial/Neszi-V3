@@ -361,3 +361,44 @@
     font-size: 1.4rem;
   }
 }
+
+/* Skeleton base style */
+.skeleton-item,
+.skeleton-summary .skeleton-line {
+  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 37%, #e0e0e0 63%);
+  background-size: 400% 100%;
+  border-radius: 4px;
+  margin: 8px 0;
+  height: 20px;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Optional smaller widths for some lines */
+.skeleton-summary .skeleton-line.short {
+  width: 60%;
+  height: 16px;
+}
+
+.skeleton-summary .skeleton-line.total {
+  width: 80%;
+  height: 24px;
+  margin-top: 12px;
+}
+
+/* Make sure skeleton-item has some height & width */
+.skeleton-item {
+  width: 100%;
+  height: 100px; /* adjust as needed to mimic product card height */
+  margin-bottom: 20px;
+  border-radius: 8px;
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+  0% {
+    background-position: -400% 0;
+  }
+  100% {
+    background-position: 400% 0;
+  }
+}

@@ -57,6 +57,30 @@ class Cart {
     }
     this.showQuantity();
     this.saveCartToLocalStorage();
+
+    if (typeof Swal !== "undefined") {
+      Swal.fire({
+        toast: true,
+        position: "top-end",
+        icon: "success",
+        title: "Added to cart",
+        showConfirmButton: false,
+        timer: 1500,
+        timerProgressBar: true,
+        background: "var(--bg-soft)",
+        color: "var(--text-dark)",
+        customClass: {
+          popup: "swal2-toast",
+          title: "swal2-title",
+        },
+        showClass: {
+          popup: "animate__animated animate__fadeInDown",
+        },
+        hideClass: {
+          popup: "animate__animated animate__fadeOutUp",
+        },
+      });
+    }
   }
 
   removeFromCart(productId) {

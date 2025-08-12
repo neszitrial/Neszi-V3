@@ -583,3 +583,17 @@
   background: #f0f0f0;
   margin-top: 1rem;
 }
+
+/* Custom SweetAlert2 toast styles */
+.swal2-toast {
+  font-family: var(--font-sans);
+  background-color: var(--bg-soft) !important;
+  border-radius: var(--border-radius) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.swal2-title {
+  color: var(--text-dark) !important;
+  font-size: 1rem;
+  margin: 0; /* align */
+}
