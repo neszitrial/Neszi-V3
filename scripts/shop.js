@@ -1,0 +1,377 @@
+// Top-level variables for global access
+let allProducts = [];
+let displayedProducts = [];
+let productGrid = null;
+let minPriceFilter;
+let maxPriceFilter;
+let minPriceSlider;
+let maxPriceSlider;
+let minPriceLabel;
+let maxPriceLabel;
+let sortSelect;
+let categoryRadios;
+let searchInput;
+let minProductPriceCents;
+let maxProductPriceCents;
+let currentSearchTerm = "";
+let currentSortOrder = "popular";
+let currentCategoryFilter = "all";
+let currentPage = 1;
+const productsPerPage = 9;
+
+import { getProducts } from "../data/product.js";
+import { addToCart, showQuantity } from "../data/cart.js";
+
+function showSkeletonLoader() {
+  if (!productGrid) return;
+  const skeletonHTML = Array(productsPerPage)
+    .fill("")
+    .map(
+      () => `
+    <div class="product--card skeleton">
+      <div class="skeleton-img"></div>
+      <div class="skeleton-text"></div>
+      <div class="skeleton-text short"></div>
+      <div class="skeleton-button"></div>
+    </div>
+  `
+    )
+    .join("");
+  productGrid.innerHTML = skeletonHTML;
+}
+
+function setupControlListeners() {
+  // Search input
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      currentSearchTerm = e.target.value;
+      applyFiltersAndSort();
+    });
+  }
+
+  // Sort select
+  if (sortSelect) {
+    sortSelect.addEventListener("change", (e) => {
+      currentSortOrder = e.target.value;
+      applyFiltersAndSort();
+    });
+  }
+
+  // Category radios
+  if (categoryRadios && categoryRadios.length > 0) {
+    categoryRadios.forEach((radio) => {
+      radio.addEventListener("change", function () {
+        currentCategoryFilter = this.dataset.category;
+        applyFiltersAndSort();
+      });
+    });
+    const initiallyCheckedRadio = document.querySelector(
+      ".js-category-radio:checked"
+    );
+    if (initiallyCheckedRadio) {
+      currentCategoryFilter = initiallyCheckedRadio.dataset.category;
+    }
+  }
+
+  // Price sliders
+  if (minPriceSlider && maxPriceSlider && minPriceLabel && maxPriceLabel) {
+    const updatePriceLabels = () => {
+      minPriceLabel.textContent = `$${(minPriceFilter / 100).toFixed(0)}`;
+      maxPriceLabel.textContent = `$${(maxPriceFilter / 100).toFixed(0)}`;
+    };
+
+    minPriceSlider.addEventListener("input", function (e) {
+      minPriceFilter = Number(e.target.value);
+      if (minPriceFilter > maxPriceFilter) {
+        maxPriceFilter = minPriceFilter;
+        maxPriceSlider.value = minPriceFilter;
+      }
+      updatePriceLabels();
+      applyFiltersAndSort();
+    });
+
+    maxPriceSlider.addEventListener("input", function (e) {
+      maxPriceFilter = Number(e.target.value);
+      if (maxPriceFilter < minPriceFilter) {
+        minPriceFilter = maxPriceFilter;
+        minPriceSlider.value = maxPriceFilter;
+      }
+      updatePriceLabels();
+      applyFiltersAndSort();
+    });
+
+    minPriceFilter = Number(minPriceSlider.value);
+    maxPriceFilter = Number(maxPriceSlider.value);
+    updatePriceLabels();
+  }
+}
+
+function attachAddToCartListeners() {
+  const allAddToCartButtons = document.querySelectorAll(".js-add-to-cart");
+  allAddToCartButtons.forEach((button) => {
+    button.addEventListener("click", function (e) {
+      e.preventDefault();
+      const productId = button.dataset.productId;
+      const quantitySelector = document.querySelector(
+        `.js-quantity-selector[data-product-id="${productId}"]`
+      );
+      if (!quantitySelector) {
+        console.warn(`Quantity selector not found for productId: ${productId}`);
+        return;
+      }
+      const quantity = Number(quantitySelector.value);
+      addToCart(productId, quantity);
+      showQuantity();
+    });
+  });
+}
+
+function renderProductsForPage(page) {
+  const startIndex = (page - 1) * productsPerPage;
+  const endIndex = startIndex + productsPerPage;
+  const productsToDisplay = displayedProducts.slice(startIndex, endIndex);
+  let productHTML = "";
+  if (productsToDisplay.length === 0) {
+    productHTML =
+      '<p style="text-align: center; margin-top: 50px; font-size: 1.2rem; color: var(--text-muted);">No products found matching your criteria.</p>';
+  } else {
+    productsToDisplay.forEach((product) => {
+      const imagePath = `/img/${product.image.split("/").slice(1).join("/")}`;
+      productHTML += `
+    <div class="product--card">
+      <img
+        src="${imagePath}" alt="${product.name}"
+      />
+      <h4 class="product--name">${product.name}</h4>
+      <div class="product--rating">
+        ${product.getStars()} <span>(${product.rating.reviews})</span>
+      </div>
+      <div class="product--quantity--container">
+        <select class="js-quantity-selector" data-product-id="${product.id}">
+          <option selected value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+          <option value="10">10</option>
+        </select>
+      </div>
+      <div class="product--price">
+        ${product.getPrice()}
+      </div>
+      <button class="btn btn--primary add-to-cart js-add-to-cart" data-product-id="${
+        product.id
+      }">Add to Cart</button>
+    </div>
+  `;
+    });
+  }
+  if (productGrid) {
+    productGrid.innerHTML = productHTML;
+  }
+  attachAddToCartListeners();
+}
+
+function renderPagination() {
+  const totalPages = Math.ceil(displayedProducts.length / productsPerPage);
+  const paginationContainer = document.querySelector(
+    ".js-pagination-container"
+  );
+  let paginationHTML = "";
+  if (totalPages <= 1 && displayedProducts.length > 0) {
+    paginationContainer.innerHTML = "";
+    return;
+  }
+  if (displayedProducts.length === 0) {
+    paginationContainer.innerHTML = "";
+    return;
+  }
+  paginationHTML += `<a href="#" class="js-pagination-link ${
+    currentPage === 1 ? "disabled" : ""
+  }" data-page="${currentPage > 1 ? currentPage - 1 : 1}">&lt;</a>`;
+  for (let i = 1; i <= totalPages; i++) {
+    paginationHTML += `<a href="#" class="js-pagination-link ${
+      i === currentPage ? "active" : ""
+    }" data-page="${i}">${i}</a>`;
+  }
+  paginationHTML += `<a href="#" class="js-pagination-link ${
+    currentPage === totalPages ? "disabled" : ""
+  }" data-page="${
+    currentPage < totalPages ? currentPage + 1 : totalPages
+  }">&gt;</a>`;
+  paginationContainer.innerHTML = paginationHTML;
+  attachPaginationListeners();
+}
+
+function attachPaginationListeners() {
+  document.querySelectorAll(".js-pagination-link").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const newPage = Number(e.target.dataset.page);
+      if (newPage !== currentPage && !e.target.classList.contains("disabled")) {
+        currentPage = newPage;
+        renderProductsForPage(currentPage);
+        renderPagination();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+  });
+}
+
+function applyFiltersAndSort() {
+  let tempProducts = [...allProducts];
+  // 1. Apply Search Filter
+  if (currentSearchTerm) {
+    const searchTermLower = currentSearchTerm.toLowerCase();
+    tempProducts = tempProducts.filter(
+      (product) =>
+        product.name.toLowerCase().includes(searchTermLower) ||
+        (product.keywords &&
+          product.keywords.some((keyword) =>
+            keyword.toLowerCase().includes(searchTermLower)
+          ))
+    );
+  }
+  // 2. Apply Category Filter
+  if (currentCategoryFilter && currentCategoryFilter !== "all") {
+    tempProducts = tempProducts.filter((product) =>
+      isProductInCategory(product, currentCategoryFilter)
+    );
+  }
+  // 3. Apply Price Range Filter
+  tempProducts = tempProducts.filter(
+    (product) =>
+      product.priceCents >= minPriceFilter &&
+      product.priceCents <= maxPriceFilter
+  );
+  // 4. Apply Sorting
+  switch (currentSortOrder) {
+    case "price-asc":
+      tempProducts.sort((a, b) => a.priceCents - b.priceCents);
+      break;
+    case "price-desc":
+      tempProducts.sort((a, b) => b.priceCents - a.priceCents);
+      break;
+    case "newest":
+      tempProducts.reverse();
+      break;
+    case "popular":
+    default:
+      tempProducts.sort((a, b) => b.rating.reviews - a.rating.reviews);
+      break;
+  }
+  displayedProducts = tempProducts;
+  currentPage = 1;
+  renderProductsForPage(currentPage);
+  renderPagination();
+}
+
+function updateCategoryCounts() {
+  const categoryCounts = {
+    all: 0,
+    laptops: 0,
+    printers: 0,
+    projectors: 0,
+    tablets: 0,
+    accessories: 0,
+  };
+  allProducts.forEach((product) => {
+    categoryCounts.all++;
+    if (isProductInCategory(product, "laptop")) categoryCounts.laptops++;
+    else if (isProductInCategory(product, "printer")) categoryCounts.printers++;
+    else if (isProductInCategory(product, "projector"))
+      categoryCounts.projectors++;
+    else if (isProductInCategory(product, "tablet")) categoryCounts.tablets++;
+    else categoryCounts.accessories++;
+  });
+  for (const category in categoryCounts) {
+    const spanElement = document.querySelector(
+      `.js-category-count[data-category-count="${category}"]`
+    );
+    if (spanElement) {
+      spanElement.textContent = `(${categoryCounts[category]})`;
+    }
+  }
+}
+
+function isProductInCategory(product, category) {
+  const categoryLower = category.toLowerCase();
+
+  if (categoryLower === "all") return true;
+
+  const mainCategories = ["laptop", "printer", "projector", "tablet"];
+
+  if (!product.keywords || product.keywords.length === 0) {
+    // If no keywords, treat product as accessory
+    return categoryLower === "accessory" || categoryLower === "accessories";
+  }
+
+  if (categoryLower === "accessory" || categoryLower === "accessories") {
+    // Accessories = products NOT in any of the main categories
+    return !mainCategories.some((cat) =>
+      product.keywords.some((keyword) => keyword.toLowerCase().includes(cat))
+    );
+  }
+
+  // For other categories, match keyword
+  return product.keywords.some((keyword) =>
+    keyword.toLowerCase().includes(categoryLower)
+  );
+}
+
+// --- INITIALIZATION ---
+document.addEventListener("DOMContentLoaded", async function () {
+  // Initialize DOM elements
+  productGrid = document.querySelector(".js--product--grid");
+  minPriceSlider = document.querySelector(".js-min-price-slider");
+  maxPriceSlider = document.querySelector(".js-max-price-slider");
+  searchInput = document.querySelector(".js-search-input");
+  sortSelect = document.querySelector(".js-sort-select");
+  categoryRadios = document.querySelectorAll(".js-category-radio");
+  minPriceLabel = document.querySelector(".js-min-price-label");
+  maxPriceLabel = document.querySelector(".js-max-price-label");
+
+  if (!productGrid) {
+    console.error("Product grid element not found");
+    return;
+  }
+
+  setupControlListeners();
+  showSkeletonLoader();
+
+  try {
+    allProducts = await getProducts();
+    if (!allProducts || allProducts.length === 0) {
+      throw new Error("No products loaded from backend.");
+    }
+
+    displayedProducts = [...allProducts];
+
+    minProductPriceCents = Math.min(...allProducts.map((p) => p.priceCents));
+    maxProductPriceCents = Math.max(...allProducts.map((p) => p.priceCents));
+    minPriceFilter = minProductPriceCents;
+    maxPriceFilter = maxProductPriceCents;
+
+    if (minPriceSlider && maxPriceSlider) {
+      minPriceSlider.min = minProductPriceCents;
+      minPriceSlider.max = maxProductPriceCents;
+      minPriceSlider.value = minProductPriceCents;
+      maxPriceSlider.min = minProductPriceCents;
+      maxPriceSlider.max = maxProductPriceCents;
+      maxPriceSlider.value = maxProductPriceCents;
+    }
+
+    showQuantity();
+    applyFiltersAndSort();
+    updateCategoryCounts();
+  } catch (err) {
+    console.error("ERROR: ", err.message);
+    if (productGrid) {
+      productGrid.innerHTML = `<p style="text-align: center; margin-top: 50px; font-size: 1.2rem; color: #cc0000;">Error: Products could not be loaded. Please check your backend server and browser console for details.</p>`;
+    }
+  }
+});
