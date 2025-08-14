@@ -58,7 +58,7 @@ export async function renderOrderSummary() {
       while (deliveryDate.day() === 0 || deliveryDate.day() === 6) {
         deliveryDate = deliveryDate.add(1, "day");
       }
-      html += `<div class="delivery-date">Delivery date: ${deliveryDate.format(
+      html += `<div style="color: rgba(108, 220, 125, 1); font-size: 0.9rem; margin-top: 10px;" class="delivery-date">Delivery date: ${deliveryDate.format(
         "dddd, MMMM D"
       )}</div>`;
     });

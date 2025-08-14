@@ -134,7 +134,7 @@ export async function renderPaymentSummary() {
       }
 
       // Redirect if all is valid
-      window.location.href = "/pages/orders.html";
+      window.location.href = "/pages/place-order.html";
     });
   }
 }

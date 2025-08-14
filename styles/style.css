@@ -7,6 +7,7 @@
 @import url(contact.css);
 @import url(about.css);
 @import url(cart.css);
+@import url(user-profile-dropdown.css);
 
 /* =================================================================
    GLOBAL STYLES & CSS VARIABLES
@@ -50,8 +51,9 @@
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
 }
+
 html {
-  zoom: 0.78;
+  zoom: 0.8;
 }
 html,
 body {
@@ -458,5 +460,55 @@ html {
 .section--title,
 .section--subtitle,
 .container {
-  transition: all 2s ease-out;
+  transition: all 1.5s ease-out;
+}
+
+/* Pop-up styles */
+.popup-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 300px;
+  cursor: grab;
+  padding: 1rem;
+}
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+.popup-title {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #333;
+}
+.close-popup-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #999;
+}
+.popup-content {
+  text-align: center;
+}
+.popup-icon {
+  width: 50px;
+  margin-bottom: 1rem;
+}
+.popup-message {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #555;
+  white-space: pre-wrap;
 }

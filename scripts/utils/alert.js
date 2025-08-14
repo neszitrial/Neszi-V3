@@ -5,7 +5,7 @@ export function showToast(message, icon = "success") {
     icon: icon,
     title: message,
     showConfirmButton: false,
-    timer: 1500,
+    timer: 1800,
     timerProgressBar: true,
     background: "#fff",
     color: "#333",

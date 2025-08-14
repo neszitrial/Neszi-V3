@@ -1,0 +1,52 @@
+@import url(style.css);
+
+/* User profile dropdown styles */
+.user-profile-dropdown {
+  position: relative;
+  display: inline-block;
+}
+.user-profile-dropdown .dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: var(--bg-light);
+  min-width: 180px;
+  box-shadow: var(--shadow-sm);
+  z-index: 10; /* Increased z-index to ensure it's on top */
+  right: 0;
+  border-radius: var(--border-radius);
+  padding: 12px;
+  text-align: center;
+}
+.user-profile-dropdown:hover .dropdown-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-normal); /* Using gutter-normal for consistent spacing */
+}
+.user-profile-dropdown .dropdown-content a,
+.user-profile-dropdown .dropdown-content .logout-btn {
+  color: var(--text-dark);
+  text-decoration: none;
+  padding: 8px 12px;
+  display: block;
+  background-color: var(--bg-soft);
+  border-radius: 4px;
+  cursor: pointer;
+  border: none;
+  font-family: var(--font-sans);
+  transition: var(--transition-fast);
+}
+.user-profile-dropdown .dropdown-content .logout-btn {
+  background-color: var(--primary-color);
+  color: var(--text-light);
+}
+.user-profile-dropdown .dropdown-content a:hover {
+  background-color: var(--border-color);
+}
+.user-profile-dropdown .dropdown-content .logout-btn:hover {
+  background-color: #4f46e5; /* Darker version of primary-color */
+}
+.user-profile-dropdown .user-name {
+  padding: 8px 12px;
+  font-weight: 500; /* Adjusted to 500 for consistency */
+  color: var(--text-muted);
+}

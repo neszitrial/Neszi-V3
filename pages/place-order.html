@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Place Order - Pawa</title>
+
+    <script type="module" src="../scripts/firebase-init.js"></script>
+    <script type="module" src="../scripts/page-auth-handler.js"></script>
+    <script
+      type="module"
+      src="../js-components/header & footer components.js"
+    ></script>
+    <script src="../js-components/pop-up.js"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+
+    <link rel="stylesheet" href="/styles/style.css" />
+    <link rel="stylesheet" href="/styles/place-order.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+  <body>
+    <main-header></main-header>
+
+    <main class="place-order-main">
+      <div class="container">
+        <h2 class="section--title">Checkout</h2>
+        <p class="section--subtitle">
+          Please confirm your delivery details and choose a payment method to
+          complete your order.
+        </p>
+
+        <div class="place-order-content">
+          <section class="delivery-info-section">
+            <h3>Delivery Information</h3>
+            <form id="delivery-form">
+              <div class="form-group">
+                <label for="first-name">First Name</label>
+                <input type="text" id="first-name" name="firstName" required />
+              </div>
+              <div class="form-group">
+                <label for="last-name">Last Name</label>
+                <input type="text" id="last-name" name="lastName" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required readonly />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="e.g., 0712345678"
+                  pattern="[0-9]{10}"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="street">Street Address</label>
+                <input type="text" id="street" name="street" required />
+              </div>
+              <div class="form-group">
+                <label for="city">City</label>
+                <input type="text" id="city" name="city" required />
+              </div>
+              <div class="form-group">
+                <label for="zipcode">Zip Code</label>
+                <input type="text" id="zipcode" name="zipCode" required />
+              </div>
+              <div class="form-group">
+                <label for="country">Country</label>
+                <select id="country" name="country" disabled>
+                  <option value="Kenya" selected>Kenya</option>
+                </select>
+              </div>
+            </form>
+          </section>
+
+          <section class="order-summary-section">
+            <div class="order-summary-container">
+              <h3>Order Summary</h3>
+              <div class="summary--items-list"></div>
+              <div class="summary--item">
+                <span>Subtotal</span>
+                <span class="js-subtotal-price">$0.00</span>
+              </div>
+              <div class="summary--item">
+                <span>Shipping</span>
+                <span class="js-shipping-cost free--shipping">Free</span>
+              </div>
+              <div class="summary--item">
+                <span>Tax (16%)</span>
+                <span class="js-tax-price">$0.00</span>
+              </div>
+              <div class="summary--total">
+                <span>Total</span>
+                <span class="js-total-price">$0.00</span>
+              </div>
+            </div>
+
+            <div class="payment-methods-container">
+              <h3>Payment Method</h3>
+              <div class="payment-options">
+                <div class="payment-option mpesa active" data-method="mpesa">
+                  <img
+                    width="50"
+                    height="50"
+                    src="https://img.icons8.com/ios-filled/50/mpesa.png"
+                    alt="M-Pesa"
+                  />
+                  <span>M-Pesa</span>
+                </div>
+                <div class="payment-option other-method">
+                  <div class="overlay">
+                    <span class="overlay-text">Coming Soon</span>
+                  </div>
+                  <img
+                    width="96"
+                    height="96"
+                    src="https://img.icons8.com/pulsar-color/96/bank-card-front-side.png"
+                    alt="bank-card-front-side"
+                  />
+                  <span>Card</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn--primary place-order-btn">
+              Place Order
+            </button>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <main-footer></main-footer>
+    <custom-pop-up></custom-pop-up>
+
+    <script src="/script.js"></script>
+    <script type="module" src="../scripts/place-order.js"></script>
+  </body>
+</html>
