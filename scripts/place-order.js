@@ -30,7 +30,7 @@ function getAuthUserFromLocalStorage() {
 async function fetchUserProfile(userId) {
   try {
     const idToken = await window.firebaseAuth.auth.currentUser.getIdToken();
-    const response = await fetch(`http://localhost:5000/api/users/${userId}`, {
+    const response = await fetch(`https://neszi-backend.onrender.com/api/users/${userId}`, {
       headers: {
         Authorization: `Bearer ${idToken}`,
       },
@@ -182,7 +182,7 @@ async function handlePlaceOrder() {
       // Placeholder for backend API call to create the order
       try {
         const idToken = await window.firebaseAuth.auth.currentUser.getIdToken();
-        const response = await fetch("http://localhost:5000/api/orders", {
+        const response = await fetch("https://neszi-backend.onrender.com/api/orders", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

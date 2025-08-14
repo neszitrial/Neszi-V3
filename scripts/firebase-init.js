@@ -64,19 +64,22 @@ import {
       createUserInBackend: async (user, name) => {
         console.log("[firebase-init.js] Creating user in backend");
         const idToken = await user.getIdToken();
-        const response = await fetch("http://localhost:5000/api/users", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${idToken}`,
-          },
-          body: JSON.stringify({
-            id: user.uid,
-            email: user.email,
-            name:
-              name || user.displayName || user.email.split("@")[0] || "User",
-          }),
-        });
+        const response = await fetch(
+          "https://neszi-backend.onrender.com/api/users",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${idToken}`,
+            },
+            body: JSON.stringify({
+              id: user.uid,
+              email: user.email,
+              name:
+                name || user.displayName || user.email.split("@")[0] || "User",
+            }),
+          }
+        );
         if (!response.ok) {
           const errorData = await response.json();
           throw new Error(

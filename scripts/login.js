@@ -93,7 +93,7 @@ document.addEventListener("firebase-ready", () => {
       const idToken = await user.getIdToken();
       // Fetch user information from your backend
       const backendResponse = await fetch(
-        `http://localhost:5000/api/users/${user.uid}`,
+        `https://neszi-backend.onrender.com/api/users/${user.uid}`,
         {
           method: "GET",
           headers: {

@@ -1,7 +1,7 @@
 import { log } from "../data/utils/logger.js";
 import formatCurrency from "../scripts/utils/moneyFormatter.js";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://neszi-backend.onrender.com/api";
 
 export class Product {
   constructor(productDetails) {
