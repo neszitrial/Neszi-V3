@@ -36,8 +36,8 @@ class MainHeader extends HTMLElement {
                 <div class="header--container">
                     <nav class="main--nav">
                         <a href="/" class="logo">
-                            <img src="/img/icons/shopaholic-icon-logo.png" alt="" id="logo--icon" />
-                            <span>Pawa</span>
+                            <img src="/img/icons/neszi-haven-high-resolution-logo-grayscale-transparent.png" alt="" id="logo--icon" />
+                            <span>Neszi</span>
                         </a>
                         <ul class="nav--links" id="navLinks">
                             <li><a href="/index.html">Home</a></li>
