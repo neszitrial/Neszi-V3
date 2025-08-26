@@ -3,23 +3,63 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Contact Pawa</title>
+    <title>Neszi - Premium Electronics Contact Page</title>
+    <script type="module" src="../scripts/firebase-init.js"></script>
     <link rel="stylesheet" href="/styles/style.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Poppins:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <!-- icons↙️ -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
     />
+
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   </head>
   <body>
     <!-- TOP NAV BAR -->
     <main-header></main-header>
     <!-- REST OF THE CONTENT -->
 
-    <section class="contact--section">
+    <section id="contact-skeleton" class="contact--section skeleton-container">
+      <div class="container">
+        <div class="contact--content skeleton--grid">
+          <div class="contact--form--panel skeleton--panel">
+            <div class="skeleton-line-long"></div>
+            <div class="skeleton-line-medium"></div>
+            <div class="skeleton-line-short"></div>
+            <div class="skeleton-line-large"></div>
+          </div>
+          <div class="contact--info--panels">
+            <div class="info--panel skeleton--panel">
+              <div class="skeleton-line-long"></div>
+              <div class="skeleton-line-medium"></div>
+              <div class="skeleton-line-short"></div>
+            </div>
+            <div class="info--panel skeleton--panel">
+              <div class="skeleton-line-long"></div>
+              <div class="skeleton-line-medium"></div>
+            </div>
+            <div class="info--panel skeleton--panel">
+              <div class="skeleton-line-medium"></div>
+              <div class="skeleton-line-short"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact--section hidden" id="contact-content-container">
       <div class="container">
         <h2 class="section--title">We're Here to Help</h2>
         <p class="section--subtitle">
@@ -56,6 +96,7 @@
                 ></textarea>
               </div>
               <button type="submit" class="btn btn--primary submit--btn">
+                <span class="submit--icon bx bx-send"></span>
                 Send Message
               </button>
             </form>
@@ -122,7 +163,7 @@
                 <p>9:00 AM - 9:00 PM</p>
               </div>
               <div class="hours--item">
-                <h4>Saturday</h4>
+                <h4>Saturday - Saturday</h4>
                 <p>10:00 AM - 4:00 PM</p>
               </div>
               <div class="hours--item">
@@ -159,6 +200,7 @@
     <custom-pop-up></custom-pop-up>
     <!-- SCRIPTS -->
     <script src="/script.js"></script>
+    <script src="/scripts/contact-loader.js"></script>
     <script
       type="module"
       src="/js-components/header & footer components.js"

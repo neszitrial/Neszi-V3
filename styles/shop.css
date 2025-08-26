@@ -1,15 +1,17 @@
+@import url("./product-grid.css");
+
 /* =================================================================
    SHOP SECTION SPECIFIC STYLES
 ================================================================== */
 .shop--header {
-  padding: 4rem var(--padding-normal) 2rem; /* Add horizontal padding */
-  background-color: var(--bg-light); /*Ensure header has a light background*/
+  padding: 4rem var(--padding-normal) 2rem;
+  background-color: var(--bg-light);
   border-bottom: 1px solid var(--border-color);
-  text-align: center; /* Center header text */
+  text-align: center;
 }
 
 .shop--header .container {
-  max-width: 1200px; /* Align with your global container if applicable */
+  max-width: 1200px;
   margin: 0 auto;
 }
 
@@ -25,12 +27,10 @@
 .shop--section .container {
   display: flex;
   flex-direction: column;
-  gap: calc(
-    var(--gutter-normal) * 2
-  ); /* Spacing between shop controls and shop content */
-  padding: 4rem var(--padding-normal); /* Add horizontal padding for the whole section */
-  max-width: 1200px; /* Max width for the entire shop section content */
-  margin: 0 auto; /* Center the shop section */
+  gap: calc(var(--gutter-normal) * 2);
+  padding: 4rem var(--padding-normal);
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 /* ======================= SHOP CONTROLS LAYOUT ======================= */
@@ -42,47 +42,46 @@
   padding: 20px;
   border-radius: var(--border-radius);
   border: 1px solid var(--border-color);
-  flex-wrap: wrap; /* Allow items to wrap on smaller screens */
-  gap: 15px; /* Gap between search bar and sort by on wrap */
+  flex-wrap: wrap;
+  gap: 15px;
   margin: 1rem 0;
 }
+
 .search--bar {
   position: relative;
   flex-grow: 1;
-  /* margin-right: 20px; Removed as gap will handle it */
-  max-width: 400px; /* Keep a max-width for desktop */
+  max-width: 400px;
   min-width: 200px;
 }
+
 .search--bar input {
   width: 100%;
-  padding: 10px 10px 10px 50px; /*Left padding for icon*/
+  padding: 10px 10px 10px 50px;
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius);
   font-size: 1rem;
   font-family: var(--font-sans);
   color: var(--text-dark);
-  background-color: var(
-    --bg-content
-  ); /* Ensure background adapts to dark mode */
+  background-color: var(--bg-content);
 }
+
 .search--bar input:focus {
   outline: none;
-  border-color: var(
-    --primary-color
-  ); /* Updated accent-color to primary-color for consistency */
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); /* A better focus ring */
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
 }
+
 .search--bar input::placeholder {
   color: var(--text-muted);
 }
+
 .search--bar img {
   height: 1.7rem;
   position: absolute;
   left: 12px;
   top: 50%;
-  -ms-transform: translateY(-50%);
   transform: translateY(-50%);
-  filter: var(--icon-filter-dark); /* Add filter for dark mode compatibility */
+  filter: var(--icon-filter-dark);
 }
 
 .sort--by {
@@ -90,44 +89,44 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  /* max-width: 400px; Removed max-width to allow it to shrink */
   color: var(--text-muted);
 }
+
 .sort--by select {
-  padding: 10px 30px 10px 15px; /*Right padding for custom arrow*/
+  padding: 10px 30px 10px 15px;
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius);
-  background-color: var(
-    --bg-content
-  ); /* Use bg-content for select background */
+  background-color: var(--bg-content);
   -webkit-appearance: none;
   -moz-appearance: none;
-  appearance: none; /*Remove default select arrow*/
+  appearance: none;
   font-size: 1rem;
   color: var(--text-dark);
   cursor: pointer;
-  min-width: 150px; /* Ensure select has a minimum width */
+  min-width: 150px;
 }
+
 .sort--by select:focus {
-  border-color: var(--primary-color); /* Updated to primary-color */
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); /* Consistent focus ring */
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
   outline: 0 none;
 }
+
 .sort--by img {
   height: 1.7rem;
   position: absolute;
-  right: 10px; /* Adjusted to be inside padding */
+  right: 10px;
   top: 50%;
   transform: translateY(-50%);
-  pointer-events: none; /*Make icon unclickable*/
-  filter: var(--icon-filter-dark); /* Add filter for dark mode compatibility */
+  pointer-events: none;
+  filter: var(--icon-filter-dark);
 }
 
 /* ======================= SHOP CONTENT (SIDEBAR + PRODUCT GRID) ======================= */
 .shop--contents {
   display: grid;
-  grid-template-columns: 250px 1fr; /* Desktop: Sidebar width and product grid */
-  gap: calc(var(--gutter-normal) * 2); /* Increased gap for better separation */
+  grid-template-columns: 250px 1fr;
+  gap: calc(var(--gutter-normal) * 2);
 }
 
 .sidebar {
@@ -136,9 +135,9 @@
   border-radius: var(--border-radius);
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-sm);
-  max-height: 450px; /*Removed fixed max-height unless it's genuinely needed for aesthetics*/
-  overflow-y: auto; /* Allow scrolling if content overflows */
+  overflow-y: auto;
 }
+
 .sidebar h3 {
   font-family: var(--font-serif);
   font-size: 1.25rem;
@@ -147,7 +146,7 @@
 }
 
 .category--filters ul {
-  list-style: none; /* Remove bullet points */
+  list-style: none;
   padding: 0;
 }
 
@@ -158,6 +157,7 @@
   justify-content: flex-start;
   gap: var(--gutter-normal);
 }
+
 .category--filters label {
   display: flex;
   align-items: center;
@@ -167,41 +167,46 @@
   cursor: pointer;
   color: var(--text-dark);
 }
+
 .category--filters input[type="checkbox"] {
   width: 18px;
   height: 18px;
-  accent-color: var(--primary-color); /* Custom checkbox color */
-  flex-shrink: 0; /* Prevent checkbox from shrinking */
+  accent-color: var(--primary-color);
+  flex-shrink: 0;
 }
+
 .category--filters label span {
   color: var(--text-muted);
   margin-left: auto;
-  font-size: 0.9rem; /* Slightly smaller count */
+  font-size: 0.9rem;
 }
 
 .price--range--title {
   margin-top: 30px;
   margin-bottom: 15px;
 }
+
 .price--range {
   position: relative;
   width: 100%;
-  height: 40px; /* Space for sliders and labels */
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
+
 .price--range input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 8px; /* Thicker track for better usability */
+  height: 8px;
   background: var(--border-color);
   border-radius: var(--border-radius);
   outline: none;
   position: absolute;
-  pointer-events: none; /*Allow events on thumb*/
+  pointer-events: none;
 }
+
 .price--range input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
@@ -209,147 +214,29 @@
   height: 24px;
   border-radius: 50%;
   background-color: var(--primary-color);
-  cursor: grab; /* Indicates draggable */
-  pointer-events: auto; /* Make thumb clickable */
+  cursor: grab;
+  pointer-events: auto;
   box-shadow: var(--shadow-sm);
   transition: background 0.3s ease, transform 0.1s ease;
 }
+
 .price--range input[type="range"]::-webkit-slider-thumb:active {
-  cursor: grabbing; /* Indicates active drag */
-  transform: scale(1.1); /* Slight enlarge on active */
+  cursor: grabbing;
+  transform: scale(1.1);
 }
+
 .price--range input[type="range"]::-webkit-slider-thumb:hover {
   background: var(--secondary-color);
 }
+
 .price--range .price--labels {
   position: absolute;
   width: 100%;
   display: flex;
   justify-content: space-between;
-  top: 30px; /* Position below sliders */
+  top: 30px;
   color: var(--text-muted);
   font-size: 0.9rem;
-}
-
-/* =================================================================
-   PRODUCT GRID
-================================================================== */
-.product--grid {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(280px, 1fr)
-  ); /* Adjusted minmax for better scaling */
-  gap: var(--gutter-normal);
-}
-.product--card {
-  background-color: var(--bg-light);
-  border: 1px solid var(--border-color);
-  border-radius: var(--border-radius);
-  padding: var(--padding-normal);
-  transition: var(--transition-fast);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  /* max-width: 300px; Removed fixed max-width, let grid handle it */
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease; /* More specific transitions */
-}
-.product--card:hover {
-  transform: translateY(-5px); /* Lift effect */
-  box-shadow: var(--shadow-md); /* More pronounced shadow */
-}
-
-.product--card img {
-  width: 100%;
-  max-height: 180px; /* Fixed height for consistent image display */
-  object-fit: cover;
-  border-radius: var(--border-radius);
-  margin-bottom: 15px;
-}
-.product--card .product--name {
-  font-family: var(--font-serif);
-  font-size: 1.3rem;
-  font-weight: 600;
-  margin-bottom: 8px;
-  color: var(--text-dark);
-}
-.product--card .product--description {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  margin-bottom: 10px;
-  flex-grow: 1; /* Allows description to take available space */
-}
-.product--card .product--rating {
-  color: #facc15; /* A standard gold for stars */
-  font-size: 0.9rem;
-  margin-bottom: 10px;
-}
-.product--card .product--rating span {
-  color: var(--text-muted);
-  margin-left: 5px; /* Smaller margin for rating count */
-}
-.product--card .product--quantity--container {
-  margin-bottom: 15px; /* Space below the quantity selector */
-  width: 100%; /* Ensure the container takes full width */
-  display: flex; /* Use flexbox to center the select */
-  justify-content: center;
-}
-
-.product--card .product--quantity--container select {
-  padding: 8px 12px;
-  border: 1px solid var(--border-color);
-  border-radius: var(--border-radius);
-  background-color: var(--bg-soft);
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  color: var(--text-dark);
-  cursor: pointer;
-  outline: none;
-  appearance: none; /* Remove default select styling */
-  background-image: url("/img/icons/expand-arrow-icon.png"); /* Custom arrow */
-  background-repeat: no-repeat;
-  background-position: right 10px center;
-  background-size: 14px;
-  width: 80px; /* Fixed width for the select dropdown */
-  text-align: center; /* Center the selected value */
-}
-
-.product--card .product--quantity--container select:focus {
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
-}
-.product--card .product--price {
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--primary-color);
-  margin-bottom: 15px;
-}
-.product--card .add-to-cart {
-  width: 100%;
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  padding-left: 45px; /* Make space for the icon */
-  position: relative;
-  display: inline-flex; /* Use flex to align text and pseudo-element */
-  align-items: center;
-  justify-content: center; /* Center the text within the button */
-}
-.product--card .add-to-cart::before {
-  content: "";
-  display: block; /* Changed to block for easier positioning */
-  width: 24px; /* Smaller icon size */
-  height: 24px; /* Smaller icon size */
-  background-image: url("/img/icons/add-to-cart-icons.png");
-  background-size: contain;
-  background-repeat: no-repeat;
-  position: absolute;
-  left: 15px; /* Position icon accurately */
-  top: 50%;
-  transform: translateY(-50%);
-  filter: invert(100%); /* Invert color for visibility on primary button */
 }
 
 .pagination {
@@ -358,8 +245,8 @@
   margin-top: 40px;
   gap: 10px;
 }
+
 .pagination a {
-  /* Use 'a' directly as the link state will be handled by :link, :hover etc. */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -368,14 +255,16 @@
   border-radius: 50%;
   border: 1px solid var(--border-color);
   color: var(--text-dark);
-  text-decoration: none; /* Ensure no underline */
+  text-decoration: none;
   transition: var(--transition-fast);
 }
+
 .pagination a.active {
   background-color: var(--primary-color);
   color: var(--text-light);
   border-color: var(--primary-color);
 }
+
 .pagination a:not(.active):hover {
   background-color: var(--bg-soft);
   border-color: var(--primary-color);
@@ -385,99 +274,61 @@
    MEDIA QUERIES FOR RESPONSIVENESS
 ================================================================== */
 
-/* Tablets and medium screens (e.g., 992px and below) */
 @media (max-width: 992px) {
   .shop--contents {
-    grid-template-columns: 1fr; /* Sidebar stacks above products */
-    gap: calc(var(--gutter-normal) * 3); /* More space when stacked */
+    grid-template-columns: 1fr;
+    gap: calc(var(--gutter-normal) * 3);
   }
 
   .sidebar {
-    max-height: none; /* Remove max-height when stacked */
-    width: 100%; /* Sidebar takes full width */
-  }
-
-  .product--grid {
-    grid-template-columns: repeat(
-      auto-fit,
-      minmax(220px, 1fr)
-    ); /* Allow more columns if space permits, but min size smaller */
+    max-height: none;
+    width: 100%;
   }
 }
 
-/* Smaller Tablets and larger phones (e.g., 768px and below) */
 @media (max-width: 768px) {
   .shop--header {
-    padding: 3rem var(--padding-normal) 1.5rem; /* Reduce header padding */
+    padding: 3rem var(--padding-normal) 1.5rem;
   }
+
   .shop--header .section--title {
-    font-size: 2rem; /* Smaller title */
+    font-size: 2rem;
   }
+
   .shop--header .section--subtitle {
-    font-size: 0.9rem; /* Smaller subtitle */
+    font-size: 0.9rem;
   }
 
   .shop--section {
-    padding: 2rem var(--padding-normal); /* Reduce overall section padding */
+    padding: 2rem var(--padding-normal);
   }
 
   .shop--controls {
-    flex-direction: column; /* Stack search and sort vertically */
-    align-items: stretch; /* Make items take full width */
-    padding: var(--padding-small); /* Smaller padding */
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--padding-small);
   }
 
   .search--bar {
-    width: 100%; /* Full width for search bar */
-    max-width: none; /* Remove max width constraint */
-    margin-right: 0; /* No margin on right */
+    width: 100%;
+    max-width: none;
+    margin-right: 0;
   }
 
   .sort--by {
-    width: 100%; /* Full width for sort by */
-    justify-content: space-between; /* Space out "Sort By" text and select */
+    width: 100%;
+    justify-content: space-between;
   }
+
   .sort--by select {
-    flex-grow: 1; /* Allow select to take available space */
-  }
-
-  .product--grid {
-    grid-template-columns: repeat(
-      auto-fit,
-      minmax(180px, 1fr)
-    ); /* Smaller min-width for products */
-    gap: var(--gutter-small); /* Smaller gap between products */
-  }
-
-  .product--card {
-    padding: var(--padding-small); /* Smaller padding for cards */
-  }
-  .product--card img {
-    max-height: 150px; /* Reduce image height */
-  }
-  .product--card .product--name {
-    font-size: 1.1rem;
-  }
-  .product--card .product--description {
-    font-size: 0.8rem;
-  }
-  .product--card .product--price {
-    font-size: 1.3rem;
-  }
-  .product--card .add-to-cart {
-    font-size: 0.9rem;
-    padding-left: 40px; /* Adjust padding for smaller icon */
-  }
-  .product--card .add-to-cart::before {
-    width: 20px; /* Smaller icon */
-    height: 20px; /* Smaller icon */
-    left: 10px;
+    flex-grow: 1;
   }
 
   .pagination {
     margin-top: 30px;
-    gap: 8px; /* Smaller gap in pagination */
+    gap: 8px;
   }
+
   .pagination a {
     width: 35px;
     height: 35px;
@@ -485,11 +336,11 @@
   }
 }
 
-/* Mobile devices (e.g., 480px and below) */
 @media (max-width: 480px) {
   .shop--header {
     padding: 2rem var(--padding-small) 1rem;
   }
+
   .shop--header .section--title {
     font-size: 1.8rem;
   }
@@ -499,54 +350,26 @@
   }
 
   .shop--controls {
-    padding: var(--padding-extra-small); /* Even smaller padding */
+    padding: var(--padding-extra-small);
   }
 
   .search--bar input {
-    padding: 8px 8px 8px 45px; /* Adjust padding for search icon */
+    padding: 8px 8px 8px 45px;
   }
+
   .search--bar img {
-    height: 1.5rem; /* Smaller search icon */
+    height: 1.5rem;
     left: 10px;
   }
 
   .sort--by select {
-    padding: 8px 25px 8px 10px; /* Adjust padding for sort select */
+    padding: 8px 25px 8px 10px;
     font-size: 0.9rem;
   }
+
   .sort--by img {
-    height: 1.5rem; /* Smaller sort icon */
+    height: 1.5rem;
     right: 8px;
-  }
-
-  .product--grid {
-    grid-template-columns: repeat(
-      auto-fit,
-      minmax(150px, 1fr)
-    ); /* Smallest min-width for products */
-    gap: var(--gutter-extra-small); /* Very small gap */
-  }
-
-  .product--card img {
-    max-height: 120px;
-  }
-  .product--card .product--name {
-    font-size: 1rem;
-  }
-  .product--card .product--description {
-    font-size: 0.75rem;
-  }
-  .product--card .product--price {
-    font-size: 1.1rem;
-  }
-  .product--card .add-to-cart {
-    font-size: 0.85rem;
-    padding-left: 35px;
-  }
-  .product--card .add-to-cart::before {
-    width: 18px;
-    height: 18px;
-    left: 8px;
   }
 
   .pagination a {
@@ -554,34 +377,6 @@
     height: 30px;
     font-size: 0.8rem;
   }
-}
-
-/* SKELETON */
-
-.product--card.skeleton {
-  border: 1px solid #e0e0e0;
-  padding: 1rem;
-}
-.skeleton-img {
-  width: 100%;
-  height: 150px;
-  background: #f0f0f0;
-  margin-bottom: 0.5rem;
-}
-.skeleton-text {
-  width: 80%;
-  height: 16px;
-  background: #f0f0f0;
-  margin-bottom: 0.5rem;
-}
-.skeleton-text.short {
-  width: 40%;
-}
-.skeleton-button {
-  width: 60%;
-  height: 32px;
-  background: #f0f0f0;
-  margin-top: 1rem;
 }
 
 /* Custom SweetAlert2 toast styles */
@@ -595,5 +390,5 @@
 .swal2-title {
   color: var(--text-dark) !important;
   font-size: 1rem;
-  margin: 0; /* align */
+  margin: 0;
 }

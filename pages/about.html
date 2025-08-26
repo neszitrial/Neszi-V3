@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pawa - Premium Electronics</title>
+    <title>Neszi - Premium Electronics</title>
+    <script type="module" src="/scripts/firebase-init.js"></script>
     <link rel="stylesheet" href="/styles/style.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,13 +17,76 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
     />
+
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   </head>
   <body>
     <!-- Importing Header Component -->
     <main-header></main-header>
     <!-- Rest of the content -->
 
-    <section class="about--section">
+    <section id="about-skeleton" class="about--section skeleton-container">
+      <div class="container">
+        <div class="skeleton-line-title"></div>
+        <div class="skeleton-line-subtitle"></div>
+
+        <div class="mission--section">
+          <div class="skeleton--panel mission--content">
+            <div class="skeleton-line-long"></div>
+            <div class="skeleton-line-medium"></div>
+            <div class="skeleton-line-medium"></div>
+          </div>
+          <div class="skeleton--panel mission--image">
+            <div class="skeleton-image-placeholder"></div>
+          </div>
+        </div>
+
+        <div class="skeleton-line-title stand-for-title"></div>
+        <div class="value--highlights skeleton--grid">
+          <div class="value--card skeleton--panel">
+            <div class="skeleton-circle"></div>
+            <div class="skeleton-line-short"></div>
+            <div class="skeleton-line-text"></div>
+          </div>
+          <div class="value--card skeleton--panel">
+            <div class="skeleton-circle"></div>
+            <div class="skeleton-line-short"></div>
+            <div class="skeleton-line-text"></div>
+          </div>
+          <div class="value--card skeleton--panel">
+            <div class="skeleton-circle"></div>
+            <div class="skeleton-line-short"></div>
+            <div class="skeleton-line-text"></div>
+          </div>
+          <div class="value--card skeleton--panel">
+            <div class="skeleton-circle"></div>
+            <div class="skeleton-line-short"></div>
+            <div class="skeleton-line-text"></div>
+          </div>
+        </div>
+
+        <div class="skeleton-line-title journey--title"></div>
+        <div class="cards--container skeleton--panel">
+          <div class="skeleton-circle-large"></div>
+        </div>
+
+        <div class="cta--section skeleton--panel">
+          <div class="skeleton-line-title"></div>
+          <div class="skeleton-line-subtitle"></div>
+          <div class="skeleton-button"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about--section hidden" id="about-content-container">
       <div class="container">
         <h2 class="section--title">Why We Exist</h2>
         <p class="section--subtitle">
@@ -181,10 +245,9 @@
 
     <!-- FOOTER -->
     <main-footer></main-footer>
-    <!-- SCRIPTS -->
     <custom-pop-up></custom-pop-up>
     <!-- SCRIPTS -->
-    <script src="/script.js"></script>
+    <script src="/scripts/about-loader.js"></script>
     <script
       type="module"
       src="/js-components/header & footer components.js"

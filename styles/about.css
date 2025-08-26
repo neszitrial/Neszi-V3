@@ -432,3 +432,159 @@ this would be so much simpler if we could use counter values as custom property 
     width: 95vw;
   }
 }
+
+/*
+SKELETON 
+*/
+/* Add to your about.css file */
+
+.hidden {
+  display: none;
+}
+
+.skeleton-container {
+  /* This container helps with transitions if you want to fade it out */
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out;
+}
+.skeleton-container.hidden {
+  opacity: 0;
+  display: none;
+}
+
+.skeleton--panel {
+  background-color: var(--bg-soft);
+  padding: 24px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+}
+
+.skeleton-line-title {
+  height: 40px;
+  background-color: var(--text-muted);
+  width: 60%;
+  max-width: 400px;
+  margin: 0 auto 1rem;
+  border-radius: 4px;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+.skeleton-line-subtitle {
+  height: 20px;
+  background-color: var(--text-muted);
+  width: 80%;
+  max-width: 600px;
+  margin: 0 auto 4rem;
+  border-radius: 4px;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+.skeleton-line-long {
+  height: 20px;
+  background-color: var(--text-muted);
+  width: 90%;
+  margin-bottom: 15px;
+  border-radius: 4px;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+.skeleton-line-medium {
+  height: 20px;
+  background-color: var(--text-muted);
+  width: 75%;
+  margin-bottom: 15px;
+  border-radius: 4px;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+.skeleton-line-short {
+  height: 20px;
+  background-color: var(--text-muted);
+  width: 50%;
+  margin: 0 auto 15px;
+  border-radius: 4px;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+.skeleton-line-text {
+  height: 15px;
+  background-color: var(--text-muted);
+  width: 80%;
+  margin: 0 auto 10px;
+  border-radius: 4px;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+.skeleton-image-placeholder {
+  height: 350px;
+  background-color: var(--text-muted);
+  width: 100%;
+  border-radius: var(--border-radius);
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+.skeleton-circle {
+  width: 60px;
+  height: 60px;
+  background-color: var(--text-muted);
+  border-radius: 50%;
+  margin: 0 auto;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+.skeleton-circle-large {
+  width: 300px;
+  height: 300px;
+  background-color: var(--text-muted);
+  border-radius: 50%;
+  margin: 0 auto;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+.skeleton-button {
+  height: 50px;
+  background-color: var(--primary-color);
+  width: 250px;
+  margin: 0 auto;
+  border-radius: var(--border-radius);
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+/* RESPONSIVE SKELETON */
+@media (max-width: 992px) {
+  .mission--section .skeleton--panel {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .skeleton-line-title {
+    height: 30px;
+    width: 80%;
+  }
+
+  .skeleton-line-subtitle {
+    height: 15px;
+    width: 90%;
+  }
+
+  .skeleton-line-long,
+  .skeleton-line-medium,
+  .skeleton-line-short,
+  .skeleton-line-text {
+    height: 15px;
+  }
+
+  .skeleton-image-placeholder {
+    height: 200px;
+  }
+
+  .skeleton-circle-large {
+    width: 200px;
+    height: 200px;
+  }
+
+  .skeleton-button {
+    height: 40px;
+    width: 200px;
+  }
+}

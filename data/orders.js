@@ -21,16 +21,13 @@ export async function fetchOrders() {
     const user = firebaseAuth.auth.currentUser;
     const idToken = await user.getIdToken();
 
-    const response = await fetch(
-      "https://neszi-backend.onrender.com/api/orders",
-      {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${idToken}`,
-        },
-      }
-    );
+    const response = await fetch("http://localhost:5000/api/orders", {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${idToken}`,
+      },
+    });
 
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);

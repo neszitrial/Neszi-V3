@@ -7,7 +7,9 @@
 @import url(contact.css);
 @import url(about.css);
 @import url(cart.css);
+
 @import url(user-profile-dropdown.css);
+@import url(popup.css);
 
 /* =================================================================
    GLOBAL STYLES & CSS VARIABLES
@@ -30,21 +32,72 @@
   --font-serif: "Lora", sans-serif;
   --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --transition-fast: all 0.4s ease-in-out;
+  --hero-bg-light: linear-gradient(
+    to bottom right,
+    #e0e7ff,
+    #e9e4ff,
+    #f0f6ff
+  ); /*Light mode gradient*/
+
+  --card-bg-1-light: #eef2ff; /* Light mode pastel 1 */
+  --card-bg-2-light: #f3e8ff; /* Light mode pastel 2 */
+  --card-bg-3-light: #ecfeff; /* Light mode pastel 3 */
+
+  /* Set initial values using the light mode variables */
+  --hero-bg: var(--hero-bg-light);
+  --card-bg-1: var(--card-bg-1-light);
+  --card-bg-2: var(--card-bg-2-light);
+  --card-bg-3: var(--card-bg-3-light);
+
+  --skeleton-color: #e2e8f0;
 }
-/* body.dark-mode {
+body.dark-mode {
   /* Dark Mode Pastel & Glassmorphism Palette */
-/* --bg-main: #1a1825; Deep, soft purple-black */
-/* --bg-content: rgba(40, 36, 61, 0.6); Translucent pastel purple for glass effect */
-/* --text-primary: #e5e7eb; */
-/* --text-secondary: #9ca3af; */
-/* --border-color: rgba(139, 92, 246, 0.2); Soft purple border */
-/* } */
-/* body {
-    background-color: var(--bg-main);
-    color: var(--text-primary);
-    font-family: var(--font-body);
-    transition: var(--transition);
-} */
+  --primary-color: #8b5cf6;
+  --secondary-color: #6366f1;
+  --accent-color: #06b6d4;
+  --bg-light: #1a1825; /* Deep, soft purple-black */
+  --bg-soft: rgba(
+    40,
+    36,
+    61,
+    0.6
+  ); /* Translucent pastel purple for glass effect */
+  --bg-dark: #0a0913;
+  --text-dark: #e5e7eb;
+  --text-light: #1a1825;
+  --text-muted: #9ca3af;
+  --border-color: rgba(139, 92, 246, 0.2); /* Soft purple border */
+
+  --hero-bg: linear-gradient(
+    to bottom right,
+    #0f0c29,
+    #302b63,
+    #24243e
+  ); /*Dark mode gradient*/
+
+  /*Dark mode gradient */
+  --card-bg-1: #2a2a3e; /* Dark mode pastel 1 */
+  --card-bg-2: #302a3e; /* Dark mode pastel 2 */
+  --card-bg-3: #2a3e3e; /* Dark mode pastel 3 */
+  --border-color: rgba(139, 92, 246, 0.2);
+
+  --skeleton-color: #33334d;
+}
+/* This is the key change: apply transitions to all relevant elements */
+body,
+html,
+.main--footer,
+.main--header,
+.section--title,
+.section--subtitle,
+.container,
+.feature--card,
+.testimonial--card,
+.product--card {
+  transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out,
+    border-color 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+}
 * {
   margin: 0;
   padding: 0;
@@ -52,9 +105,6 @@
   box-sizing: border-box;
 }
 
-html {
-  zoom: 0.8;
-}
 html,
 body {
   margin: 0;
@@ -147,12 +197,7 @@ ul {
    HERO SECTION
 ================================================================== */
 .hero {
-  background: var(--bg-soft);
-  background: linear-gradient(
-    to bottom right,
-    rgba(222, 229, 252, 1),
-    rgba(243, 235, 255, 1)
-  );
+  background: var(--hero-bg);
   padding: 6rem 0;
 }
 
@@ -225,14 +270,19 @@ ul {
 }
 /* Pastel backgrounds for feature cards */
 .feature--card.color--1 {
-  background-color: #eef2ff;
-} /* Indigo pastel */
+  background-color: var(--card-bg-1);
+}
 .feature--card.color--2 {
-  background-color: #f3e8ff;
-} /* Purple pastel */
+  background-color: var(--card-bg-2);
+}
 .feature--card.color--3 {
-  background-color: #ecfeff;
-} /* Cyan pastel */
+  background-color: var(--card-bg-3);
+}
+
+body.dark-mode .feature--card h3,
+body.dark-mode .feature--card p {
+  color: var(--text-dark); /* This will be a light color in dark mode */
+}
 
 /* Icon background colors matching the brand */
 .feature--card.color--1 .feature--icon {
@@ -269,7 +319,9 @@ ul {
 }
 
 .testimonial--card.highlight {
-  background-color: #ecfeff; /* Cyan pastel */
+  background-color: var(
+    --card-bg-3
+  ); /* Use the same variable as feature card 3 */
   border-color: var(--accent-color);
 }
 
@@ -463,52 +515,106 @@ html {
   transition: all 1.5s ease-out;
 }
 
-/* Pop-up styles */
-.popup-container {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 1000;
-  background-color: #fff;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  width: 300px;
-  cursor: grab;
-  padding: 1rem;
+/* ==================================
+SKELETON
+======================================*/
+.content-hidden {
+  opacity: 0;
+  display: none;
+  transition: opacity 0.5s ease-in-out;
 }
-.popup-header {
+.content-visible {
+  opacity: 1;
+  display: block;
+}
+
+/* Skeleton loader container */
+.loader-container {
+  padding: 2rem 0;
+  display: block;
+}
+
+/* Skeleton animation */
+.skeleton-pulse {
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% {
+    background-color: var(--skeleton-color);
+  }
+  50% {
+    background-color: var(--border-color);
+  }
+  100% {
+    background-color: var(--skeleton-color);
+  }
+}
+
+/* Skeleton Hero Section */
+.skeleton-hero {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #eee;
-  padding-bottom: 0.5rem;
-  margin-bottom: 1rem;
+  gap: 3rem;
+  padding: 6rem 0;
 }
-.popup-title {
-  margin: 0;
-  font-size: 1.2rem;
-  color: #333;
+.skeleton-hero-text,
+.skeleton-hero-image {
+  height: 250px;
+  background-color: var(--skeleton-color);
+  border-radius: var(--border-radius);
 }
-.close-popup-btn {
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  cursor: pointer;
-  color: #999;
+.skeleton-hero-text {
+  flex: 1;
 }
-.popup-content {
-  text-align: center;
+.skeleton-hero-image {
+  flex: 1;
 }
-.popup-icon {
-  width: 50px;
-  margin-bottom: 1rem;
+
+/* Skeleton Grid Sections (Features, Products, Testimonials) */
+.skeleton-features,
+.skeleton-products,
+.skeleton-testimonials {
+  display: grid;
+  gap: var(--gutter-normal);
+  padding: 6rem 0;
 }
-.popup-message {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: #555;
-  white-space: pre-wrap;
+
+.skeleton-features {
+  grid-template-columns: repeat(4, 1fr);
+}
+.skeleton-products,
+.skeleton-testimonials {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Skeleton Cards */
+.skeleton-card {
+  height: 250px;
+  background-color: var(--skeleton-color);
+  border-radius: var(--border-radius);
+}
+
+/* Responsive Styles for Skeleton Loaders */
+@media (max-width: 1199px) {
+  .skeleton-hero {
+    flex-direction: column;
+  }
+  .skeleton-features,
+  .skeleton-products,
+  .skeleton-testimonials {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .skeleton-features,
+  .skeleton-products,
+  .skeleton-testimonials {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Apply the pulse animation to all skeleton elements */
+.loader-container div {
+  animation: pulse 1.5s infinite ease-in-out;
 }
